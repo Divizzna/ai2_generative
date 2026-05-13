@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LegalLens AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: DM Serif Display + DM Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── Background decoration ── -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon">⚖</span>
+      <span class="logo-text">LegalLens <em>AI</em></span>
+    </div>
+    <p class="tagline">Understand any legal document in seconds — no law degree required.</p>
+  </header>
+
+  <!-- ── Main content ── -->
+  <main>
+
+    <!-- Input card -->
+    <section class="card input-card">
+      <h2>Paste Your Document</h2>
+      <p class="hint">Rental agreements · Loan contracts · Terms of service · NDAs</p>
+
+      <textarea
+        id="legalText"
+        placeholder="Paste your legal document text here…"
+        spellcheck="false"
+      ></textarea>
+
+      <!-- File upload row -->
+      <div class="upload-row">
+        <label class="upload-btn" for="fileInput">
+          <span>📎</span> Upload .txt file
+        </label>
+        <input type="file" id="fileInput" accept=".txt" />
+        <span id="fileName" class="file-name"></span>
+      </div>
+
+      <!-- Analyze button -->
+      <button id="analyzeBtn" onclick="analyze()">
+        <span id="btnText">Analyze Document</span>
+        <span id="btnSpinner" class="spinner hidden"></span>
+      </button>
+
+      <!-- Error message -->
+      <p id="errorMsg" class="error hidden"></p>
+    </section>
+
+    <!-- Results (hidden until analysis completes) -->
+    <div id="results" class="results hidden">
+
+      <div class="results-header">
+        <h2>Analysis Complete</h2>
+        <button class="reset-btn" onclick="resetApp()">↺ New Document</button>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- Summary -->
+        <div class="card result-card summary-card">
+          <div class="card-label">
+            <span class="card-icon">📋</span> Summary
+          </div>
+          <p id="summaryText"></p>
+        </div>
+
+        <!-- Clauses -->
+        <div class="card result-card clauses-card">
+          <div class="card-label">
+            <span class="card-icon">📌</span> Important Clauses
+          </div>
+          <ul id="clausesList"></ul>
+        </div>
+
+        <!-- Risks -->
+        <div class="card result-card risks-card">
+          <div class="card-label">
+            <span class="card-icon">⚠️</span> Risk Warnings
+          </div>
+          <ul id="risksList"></ul>
+        </div>
+
+        <!-- Advice -->
+        <div class="card result-card advice-card">
+          <div class="card-label">
+            <span class="card-icon">💡</span> Final Advice
+          </div>
+          <p id="adviceText"></p>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>LegalLens AI · Built for hackathon · Not a substitute for professional legal advice.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

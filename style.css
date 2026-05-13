@@ -1,0 +1,362 @@
+/* ============================================================
+   LegalLens AI — Stylesheet
+   Aesthetic: Dark editorial, legal gravitas meets modern clarity
+   ============================================================ */
+
+/* ── CSS Variables ── */
+:root {
+  --bg: #0d0e12;
+  --surface: #13151c;
+  --surface-2: #1a1d28;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.15);
+
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-glow: rgba(201,168,76,0.15);
+
+  --text: #e8e6df;
+  --text-muted: #7a7a8a;
+  --text-dim: #4a4a5a;
+
+  --summary: #2a4a6b;
+  --summary-accent: #5ba3dc;
+  --clauses: #2a4a3a;
+  --clauses-accent: #5bdc9a;
+  --risks: #5a2a2a;
+  --risks-accent: #dc5b5b;
+  --advice: #3a2a5a;
+  --advice-accent: #9a5bdc;
+
+  --radius: 14px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── Background decorations ── */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-glow {
+  position: fixed; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 700px; height: 400px; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+}
+
+/* ── Layout ── */
+header, main, footer {
+  position: relative; z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Header ── */
+header {
+  padding-top: 56px;
+  padding-bottom: 40px;
+  text-align: center;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.logo-icon {
+  font-size: 2.4rem;
+  filter: drop-shadow(0 0 12px var(--gold));
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.logo-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.6rem;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.logo-text em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.tagline {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  font-weight: 300;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s;
+}
+
+.card:hover { border-color: var(--border-hover); }
+
+/* ── Input card ── */
+.input-card h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 220px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  padding: 16px 18px;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+
+textarea::placeholder { color: var(--text-dim); }
+
+/* ── Upload row ── */
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+input[type="file"] { display: none; }
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.upload-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.file-name {
+  font-size: 0.82rem;
+  color: var(--gold-light);
+  opacity: 0.8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Analyze button ── */
+button#analyzeBtn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 15px 24px;
+  background: linear-gradient(135deg, #c9a84c, #e8c97a, #c9a84c);
+  background-size: 200% 200%;
+  border: none;
+  border-radius: 10px;
+  color: #0d0e12;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: opacity 0.2s, transform 0.15s;
+  animation: shimmer 3s ease infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+button#analyzeBtn:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.95; }
+button#analyzeBtn:active:not(:disabled) { transform: translateY(0); }
+button#analyzeBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ── Spinner ── */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2.5px solid rgba(0,0,0,0.25);
+  border-top-color: #0d0e12;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Error ── */
+.error {
+  color: #e07070;
+  font-size: 0.88rem;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(220,91,91,0.1);
+  border: 1px solid rgba(220,91,91,0.3);
+  border-radius: 8px;
+}
+
+/* ── Results section ── */
+.results { margin-top: 36px; }
+
+.results-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.results-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: var(--gold-light);
+}
+
+.reset-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.reset-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── Results grid ── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 640px) { .cards-grid { grid-template-columns: 1fr; } }
+
+/* ── Result cards ── */
+.result-card { padding: 22px 24px; animation: fadeUp 0.4s ease both; }
+.result-card:nth-child(1) { animation-delay: 0.05s; }
+.result-card:nth-child(2) { animation-delay: 0.12s; }
+.result-card:nth-child(3) { animation-delay: 0.19s; }
+.result-card:nth-child(4) { animation-delay: 0.26s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.summary-card  { border-top: 3px solid var(--summary-accent); }
+.clauses-card  { border-top: 3px solid var(--clauses-accent); }
+.risks-card    { border-top: 3px solid var(--risks-accent); }
+.advice-card   { border-top: 3px solid var(--advice-accent); }
+
+.card-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.summary-card  .card-label { color: var(--summary-accent); }
+.clauses-card  .card-label { color: var(--clauses-accent); }
+.risks-card    .card-label { color: var(--risks-accent); }
+.advice-card   .card-label { color: var(--advice-accent); }
+
+.result-card p {
+  font-size: 0.93rem;
+  color: var(--text);
+  line-height: 1.75;
+}
+
+.result-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-card ul li {
+  font-size: 0.9rem;
+  color: var(--text);
+  padding-left: 18px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.clauses-card ul li::before { content: "›"; color: var(--clauses-accent); position: absolute; left: 0; font-weight: bold; }
+.risks-card   ul li::before { content: "!"; color: var(--risks-accent);   position: absolute; left: 2px; font-weight: bold; font-size: 0.85em; top: 2px; }
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  padding: 40px 24px 32px;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+/* ── Utility ── */
+.hidden { display: none !important; }
